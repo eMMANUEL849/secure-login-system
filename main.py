@@ -175,7 +175,7 @@ def register_user():
     encrypt_db()
     cleanup_plaintext_db()
 
-    print("User registered successfully 🔒")
+    print("User registered successfully ")
 
 
 # ==============================
@@ -204,23 +204,23 @@ def login_user():
     otp = totp.now()
     user_key = base64.b64decode(user["aes_key"])
 
-    # 1️⃣ Plaintext OTP (demo only)
+    # 1️ Plaintext OTP (demo only)
     plain_file = write_plaintext_otp(username, otp)
 
-    # 2️⃣ Encrypt OTP file
+    # 2️ Encrypt OTP file
     encrypted_file = f"otp_encrypted_{username}.bin"
     encrypt_otp_file(plain_file, encrypted_file, user_key)
 
-    # 3️⃣ Decrypt OTP (Admin View demo)
+    # 3️ Decrypt OTP (Admin View demo)
     decrypted_file = f"otp_decrypted_{username}.txt"
     decrypt_otp_file(encrypted_file, decrypted_file, user_key)
 
-    # 4️⃣ Prompt user for OTP
+    # 4️ Prompt user for OTP
     user_otp = input("Enter the OTP: ")
     if totp.verify(user_otp):
-        print("✅ Login successful!")
+        print(" Login successful!")
     else:
-        print("❌ Invalid OTP!")
+        print(" Invalid OTP!")
 
     cleanup_plaintext_db()
 
